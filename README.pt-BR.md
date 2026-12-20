@@ -8,6 +8,7 @@ Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) pa
 
 | Sintoma | O que testar |
 | --- | --- |
+| A skill aparece sem descrição ou some da lista depois de salvar. | [skill-variants](https://github.com/EwertonLealBR/skill-variants/blob/main/README.pt-BR.md) testa 16 formas de salvar o mesmo SKILL.md. |
 | A transmissão perdeu uma letra no meio da palavra. | [sse-shatter](https://github.com/EwertonLealBR/sse-shatter/blob/main/README.pt-BR.md) repete os mesmos bytes com cortes diferentes. |
 | O painel contou 174 tokens em uma resposta de 171. | [usage-parity](https://github.com/EwertonLealBR/usage-parity/blob/main/README.pt-BR.md) compara a resposta completa e a transmitida com os mesmos totais esperados. |
 | O lote devolveu a quantidade certa de linhas, mas falta um pedido. | [batch-reconcile](https://github.com/EwertonLealBR/batch-reconcile/blob/main/README.pt-BR.md) confere os resultados por identificador antes de uma nova tentativa. |
@@ -18,6 +19,6 @@ Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) pa
 
 ## Teste os exemplos em conjunto
 
-Baixe o [laboratório offline](https://github.com/EwertonLealBR/EwertonLealBR/releases/tag/lab-v0.1.0), extraia o ZIP e execute `python -I -B lab.py --pt` na pasta `ai-lab`. Com Python 3.10+ e Node.js 22+ você roda os sete exemplos. Se tiver apenas Python, comece com `python -I -B lab.py --pt --only before-retry`.
+Baixe o [laboratório offline](https://github.com/EwertonLealBR/EwertonLealBR/releases/tag/lab-v0.2.0), extraia o ZIP e execute `python -I -B lab.py --pt` na pasta `ai-lab`. Com Python 3.10+ e Node.js 22+ você roda os oito exemplos. Se tiver apenas Python, rode cinco exemplos com `python -I -B lab.py --pt --python-only`.
 
 Encontrou um caso que os testes deixaram passar? Um exemplo pequeno com dados inventados, o resultado esperado e o obtido já ajudam a abrir uma discussão no projeto correspondente. Deixe dados de clientes e chaves de API fora dos exemplos.
