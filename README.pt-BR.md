@@ -1,8 +1,17 @@
 # Pequenos testes para aplicações de IA
 
-Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) para o [byte 53](https://ewertonlealbr.github.io/sse-shatter/#pt-53). A resposta é a mesma, mas o texto muda. Um dos leitores transformou o `ç` em dois caracteres de substituição porque decodificou cada bloco separadamente.
+[English](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.md)
 
-[English](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.md) · [Simule um envio interrompido no navegador](https://ewertonlealbr.github.io/before-retry/#pt)
+Mantenho o [toolturn-check](https://github.com/EwertonLealBR/toolturn-check/blob/main/README.pt-BR.md) para detectar quando um agente encurta o histórico e deixa uma resposta de ferramenta sem a chamada correspondente. [Tente guardar as duas últimas mensagens](https://ewertonlealbr.github.io/toolturn-check/#pt/openai-parallel-reversed/2). Uma delas é uma resposta cuja chamada ficou de fora. Guarde quatro para incluir as duas chamadas paralelas e suas respostas, ou só a última mensagem para respeitar o limite.
+
+Um [teste enviado pela comunidade](https://github.com/EwertonLealBR/toolturn-check/pull/3) virou dois exemplos no navegador. Compare o mesmo turno do Claude com uma imagem [depois das duas respostas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-after-results/2) e [entre elas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-between-results/2). Só a ordem muda.
+
+**Usa Node?** [Ajude a testar um reparo que preserva a resposta verdadeira](https://github.com/EwertonLealBR/toolturn-check/issues/13). O exemplo usa mensagens fictícias e dispensa chave de API.
+
+## Mais dois testes no navegador
+
+- Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) para o [byte 53](https://ewertonlealbr.github.io/sse-shatter/#pt-53). Um dos leitores transforma o `ç` em dois caracteres de substituição ao decodificar cada bloco separadamente.
+- [Simule um envio interrompido](https://ewertonlealbr.github.io/before-retry/#pt) e confira o que aconteceu antes de clicar em Enviar outra vez.
 
 ## O que deu errado?
 

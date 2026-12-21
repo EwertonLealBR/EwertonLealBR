@@ -1,8 +1,17 @@
 # Small tests for AI applications
 
-Move the split from [byte 52](https://ewertonlealbr.github.io/sse-shatter/#en-52) to [byte 53](https://ewertonlealbr.github.io/sse-shatter/#en-53). Same response, different text. One reader turned `ç` into two replacement characters because it decoded each chunk on its own.
+[Português do Brasil](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.pt-BR.md)
 
-[Português do Brasil](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.pt-BR.md) · [Try an interrupted submission in your browser](https://ewertonlealbr.github.io/before-retry/#en)
+I maintain [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) to catch tool results left behind when an agent trims its history. [Try keeping the last two messages](https://ewertonlealbr.github.io/toolturn-check/#en/openai-parallel-reversed/2). One is a result whose call just fell out of the window. Keep four to include both parallel calls and their replies, or just the last message to stay under the limit.
+
+One [contributor's test](https://github.com/EwertonLealBR/toolturn-check/pull/3) became two examples in the browser. Compare the same Claude turn with an image [after both results](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-after-results/2) and [between them](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-between-results/2). Only the order changes.
+
+**Using Node?** [Help test a repair that keeps the real result](https://github.com/EwertonLealBR/toolturn-check/issues/13). The example uses invented messages and needs no API key.
+
+## Two more browser experiments
+
+- Move the split from [byte 52](https://ewertonlealbr.github.io/sse-shatter/#en-52) to [byte 53](https://ewertonlealbr.github.io/sse-shatter/#en-53). One reader turns `ç` into two replacement characters when it decodes each chunk on its own.
+- [Try an interrupted submission](https://ewertonlealbr.github.io/before-retry/#en) and check what happened before clicking Submit again.
 
 ## What went wrong?
 
