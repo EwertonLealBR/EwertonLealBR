@@ -1,17 +1,21 @@
-# Pequenos testes para aplicações de IA
+# Ewerton Leal
 
-[English](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.md)
+[English](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.md) · [Meu trabalho com marketing digital](https://ewertonleal.com.br/)
 
-Mantenho o [toolturn-check](https://github.com/EwertonLealBR/toolturn-check/blob/main/README.pt-BR.md) para detectar quando um agente encurta o histórico e deixa uma resposta de ferramenta sem a chamada correspondente. [Tente guardar as duas últimas mensagens](https://ewertonlealbr.github.io/toolturn-check/#pt/openai-parallel-reversed/2). Uma delas é uma resposta cuja chamada ficou de fora. Guarde quatro para incluir as duas chamadas paralelas e suas respostas, ou só a última mensagem para respeitar o limite.
+Trabalho com marketing digital no Brasil. Aqui crio pequenos testes que rodam localmente para investigar problemas em aplicações de IA. Uso a palavra `ação` como caso de teste. São quatro letras, seis bytes e duas chances de quebrar um caractere ao ler uma transmissão.
 
-Um [teste enviado pela comunidade](https://github.com/EwertonLealBR/toolturn-check/pull/3) virou dois exemplos no navegador. Compare o mesmo turno do Claude com uma imagem [depois das duas respostas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-after-results/2) e [entre elas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-between-results/2). Só a ordem muda.
+## Reproduza um problema no navegador
 
-**Usa Node?** [Ajude a testar um reparo que preserva a resposta verdadeira](https://github.com/EwertonLealBR/toolturn-check/issues/13). O exemplo usa mensagens fictícias e dispensa chave de API.
+- **Uma palavra se quebra no meio.** Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) para o [byte 53](https://ewertonlealbr.github.io/sse-shatter/#pt-53). Veja o que acontece com o `ç` quando cada bloco é decodificado separadamente.
+- **Uma resposta perde a chamada da ferramenta.** [Guarde as duas últimas mensagens](https://ewertonlealbr.github.io/toolturn-check/#pt/openai-parallel-reversed/2) e depois tente quatro. As duas chamadas paralelas e suas respostas voltam a caber no histórico.
+- **Uma imagem muda um turno do Claude.** Compare a mesma imagem [depois das duas respostas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-after-results/2) e [entre elas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-between-results/2). O exemplo nasceu de um [teste enviado pela comunidade](https://github.com/EwertonLealBR/toolturn-check/pull/3).
+- **A aba fecha depois de clicar em Enviar.** [Confira o que aconteceu](https://ewertonlealbr.github.io/before-retry/#pt) antes de tentar de novo.
 
-## Mais dois testes no navegador
+## Duas correções que testei
 
-- Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) para o [byte 53](https://ewertonlealbr.github.io/sse-shatter/#pt-53). Um dos leitores transforma o `ç` em dois caracteres de substituição ao decodificar cada bloco separadamente.
-- [Simule um envio interrompido](https://ewertonlealbr.github.io/before-retry/#pt) e confira o que aconteceu antes de clicar em Enviar outra vez.
+**[NimbleBrain #68](https://github.com/NimbleBrainInc/nimblebrain-agent/pull/68)** · E se o agente parar depois que só uma de duas ferramentas respondeu? Usei o [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) para conferir o histórico enviado. A correção preserva a resposta real e registra a chamada interrompida sem executá-la outra vez. [Experimente o teste em Node](https://github.com/EwertonLealBR/toolturn-check/blob/main/examples/repair.test.mjs).
+
+**[Free Model Aggregator #43](https://github.com/AryanPatelx/free-model-aggregator/pull/43)** · Um leitor devolvia o texto certo, mas só quando a conexão fechava. Reproduzi 768 casos sintéticos com o [sse-shatter](https://github.com/EwertonLealBR/sse-shatter). Cinco revelaram esse atraso e 19 perderam conteúdo. [Teste quando o primeiro evento chega](https://github.com/EwertonLealBR/sse-shatter/blob/main/examples/delivery.mjs).
 
 ## O que deu errado?
 

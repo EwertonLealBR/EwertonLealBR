@@ -1,17 +1,21 @@
-# Small tests for AI applications
+# Ewerton Leal
 
-[Português do Brasil](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.pt-BR.md)
+[Português do Brasil](https://github.com/EwertonLealBR/EwertonLealBR/blob/main/README.pt-BR.md) · [My work in digital marketing](https://ewertonleal.com.br/)
 
-I maintain [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) to catch tool results left behind when an agent trims its history. [Try keeping the last two messages](https://ewertonlealbr.github.io/toolturn-check/#en/openai-parallel-reversed/2). One is a result whose call just fell out of the window. Keep four to include both parallel calls and their replies, or just the last message to stay under the limit.
+I work in digital marketing in Brazil. Here I build small, offline tests for AI applications. I use the Portuguese word `ação` as a test case. Four letters, six bytes, and two chances to break a character when reading a stream.
 
-One [contributor's test](https://github.com/EwertonLealBR/toolturn-check/pull/3) became two examples in the browser. Compare the same Claude turn with an image [after both results](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-after-results/2) and [between them](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-between-results/2). Only the order changes.
+## Try a bug in your browser
 
-**Using Node?** [Help test a repair that keeps the real result](https://github.com/EwertonLealBR/toolturn-check/issues/13). The example uses invented messages and needs no API key.
+- **A word breaks in the middle.** Move the cut from [byte 52](https://ewertonlealbr.github.io/sse-shatter/#en-52) to [byte 53](https://ewertonlealbr.github.io/sse-shatter/#en-53). Watch what happens to `ç` when each chunk is decoded separately.
+- **A tool result loses its call.** [Keep the last two messages](https://ewertonlealbr.github.io/toolturn-check/#en/openai-parallel-reversed/2), then try four. Both parallel calls and their results fit again.
+- **An image changes a Claude turn.** Compare the same image [after both results](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-after-results/2) and [between them](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-between-results/2). This came from a [contributor’s test](https://github.com/EwertonLealBR/toolturn-check/pull/3).
+- **A tab closes after you click Submit.** [Check what happened](https://ewertonlealbr.github.io/before-retry/#en) before trying again.
 
-## Two more browser experiments
+## Two fixes I tested
 
-- Move the split from [byte 52](https://ewertonlealbr.github.io/sse-shatter/#en-52) to [byte 53](https://ewertonlealbr.github.io/sse-shatter/#en-53). One reader turns `ç` into two replacement characters when it decodes each chunk on its own.
-- [Try an interrupted submission](https://ewertonlealbr.github.io/before-retry/#en) and check what happened before clicking Submit again.
+**[NimbleBrain #68](https://github.com/NimbleBrainInc/nimblebrain-agent/pull/68)** · What if an agent stops after only one of two tools replies? I used [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) to check the outgoing history. The fix keeps the real result and records which call was interrupted without running it again. [Try the Node test](https://github.com/EwertonLealBR/toolturn-check/blob/main/examples/repair.test.mjs).
+
+**[Free Model Aggregator #43](https://github.com/AryanPatelx/free-model-aggregator/pull/43)** · A reader returned the right text, but only when the connection closed. I replayed 768 synthetic cases with [sse-shatter](https://github.com/EwertonLealBR/sse-shatter). Five exposed that delay and 19 lost output. [Test when the first event arrives](https://github.com/EwertonLealBR/sse-shatter/blob/main/examples/delivery.mjs).
 
 ## What went wrong?
 
