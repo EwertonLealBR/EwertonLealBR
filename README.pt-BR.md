@@ -6,6 +6,7 @@ Trabalho com marketing digital no Brasil. Aqui crio pequenos testes que rodam lo
 
 ## Reproduza um problema no navegador
 
+- **HTTP 200, mas falta o evento de fim.** [Veja o que muda com um byte a menos](https://ewertonlealbr.github.io/sse-shatter/stop.html#pt-LF-1) e troque LF por CRLF. O navegador recebe o mesmo JSON nas duas vezes. Só em uma delas o leitor entrega o evento de fim.
 - **Uma palavra se quebra no meio.** Mude o corte do [byte 52](https://ewertonlealbr.github.io/sse-shatter/#pt-52) para o [byte 53](https://ewertonlealbr.github.io/sse-shatter/#pt-53). Veja o que acontece com o `ç` quando cada bloco é decodificado separadamente.
 - **Uma resposta perde a chamada da ferramenta.** [Guarde as duas últimas mensagens](https://ewertonlealbr.github.io/toolturn-check/#pt/openai-parallel-reversed/2) e depois tente quatro. As duas chamadas paralelas e suas respostas voltam a caber no histórico.
 - **Uma imagem muda um turno do Claude.** Compare a mesma imagem [depois das duas respostas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-after-results/2) e [entre elas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-between-results/2). O exemplo nasceu de um [teste enviado pela comunidade](https://github.com/EwertonLealBR/toolturn-check/pull/3).

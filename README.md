@@ -6,6 +6,7 @@ I work in digital marketing in Brazil. Here I build small, offline tests for AI 
 
 ## Try a bug in your browser
 
+- **HTTP 200, but the stop event is missing.** [Try a stream with one byte missing](https://ewertonlealbr.github.io/sse-shatter/stop.html#en-LF-1) and switch from LF to CRLF. The same JSON reaches the browser both times. Only one stop event gets through.
 - **A word breaks in the middle.** Move the cut from [byte 52](https://ewertonlealbr.github.io/sse-shatter/#en-52) to [byte 53](https://ewertonlealbr.github.io/sse-shatter/#en-53). Watch what happens to `ç` when each chunk is decoded separately.
 - **A tool result loses its call.** [Keep the last two messages](https://ewertonlealbr.github.io/toolturn-check/#en/openai-parallel-reversed/2), then try four. Both parallel calls and their results fit again.
 - **An image changes a Claude turn.** Compare the same image [after both results](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-after-results/2) and [between them](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-between-results/2). This came from a [contributor’s test](https://github.com/EwertonLealBR/toolturn-check/pull/3).
