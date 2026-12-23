@@ -12,7 +12,11 @@ Trabalho com marketing digital no Brasil. Aqui crio pequenos testes que rodam lo
 - **Uma imagem muda um turno do Claude.** Compare a mesma imagem [depois das duas respostas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-after-results/2) e [entre elas](https://ewertonlealbr.github.io/toolturn-check/#pt/anthropic-image-between-results/2). O exemplo nasceu de um [teste enviado pela comunidade](https://github.com/EwertonLealBR/toolturn-check/pull/3).
 - **A aba fecha depois de clicar em Enviar.** [Confira o que aconteceu](https://ewertonlealbr.github.io/before-retry/#pt) antes de tentar de novo.
 
-## Duas correções que testei
+## Testes em outros projetos
+
+**[Pydantic AI #19925](https://github.com/pydantic/pydantic-ai/pull/19925)** · A resposta aparecia na tela e sumia da conversa salva. Sugeri comparar uma cópia da rodada transmitida com o fim do histórico recarregado. [O mantenedor incluiu essa verificação](https://github.com/pydantic/pydantic-ai/blob/181a0fc05c0fcc6757a77c836b635ac545a560b7/tests/test_conversation_store.py#L642-L676). Para testar a falha sem internet, extraia o [ZIP do toolturn-check 0.6.0](https://github.com/EwertonLealBR/toolturn-check/releases/tag/v0.6.0) e rode `python -m unittest -v test_pydantic_stream` na pasta com o README.
+
+**[AG-UI #3448](https://github.com/ag-ui-protocol/ag-ui/pull/3448#issuecomment-7995137739)** · Em que momento o leitor deve entregar a palavra `ação`? [Conferi o momento da entrega](https://github.com/ag-ui-protocol/ag-ui/pull/3448#issuecomment-7992525266) com o [sse-shatter](https://github.com/EwertonLealBR/sse-shatter/releases/tag/v0.5.0). O autor do PR acrescentou um [teste que separa os dois bytes do `ç`](https://github.com/ag-ui-protocol/ag-ui/commit/45c89db9586eebae3d3f44e73e817b3c766c60ad). O evento precisa chegar uma vez antes do fim da transmissão e não pode se repetir quando ela termina.
 
 **[NimbleBrain #68](https://github.com/NimbleBrainInc/nimblebrain-agent/pull/68)** · E se o agente parar depois que só uma de duas ferramentas respondeu? Usei o [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) para conferir o histórico enviado. A correção preserva a resposta real e registra a chamada interrompida sem executá-la outra vez. [Experimente o teste em Node](https://github.com/EwertonLealBR/toolturn-check/blob/main/examples/repair.test.mjs).
 

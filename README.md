@@ -12,7 +12,11 @@ I work in digital marketing in Brazil. Here I build small, offline tests for AI 
 - **An image changes a Claude turn.** Compare the same image [after both results](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-after-results/2) and [between them](https://ewertonlealbr.github.io/toolturn-check/#en/anthropic-image-between-results/2). This came from a [contributor’s test](https://github.com/EwertonLealBR/toolturn-check/pull/3).
 - **A tab closes after you click Submit.** [Check what happened](https://ewertonlealbr.github.io/before-retry/#en) before trying again.
 
-## Two fixes I tested
+## Tests in other projects
+
+**[Pydantic AI #19925](https://github.com/pydantic/pydantic-ai/pull/19925)** · The answer appeared on screen, then disappeared from the saved conversation. I suggested comparing a copy of the streamed turn with the end of the reloaded history. [The maintainer included that check](https://github.com/pydantic/pydantic-ai/blob/181a0fc05c0fcc6757a77c836b635ac545a560b7/tests/test_conversation_store.py#L642-L676). To try the failure offline, extract the [toolturn-check 0.6.0 ZIP](https://github.com/EwertonLealBR/toolturn-check/releases/tag/v0.6.0) and run `python -m unittest -v test_pydantic_stream` in the folder with the README.
+
+**[AG-UI #3448](https://github.com/ag-ui-protocol/ag-ui/pull/3448#issuecomment-7995137739)** · When should a streaming client deliver `ação`? [I checked the timing](https://github.com/ag-ui-protocol/ag-ui/pull/3448#issuecomment-7992525266) with [sse-shatter](https://github.com/EwertonLealBR/sse-shatter/releases/tag/v0.5.0). The PR author added a [test that splits the two bytes of `ç`](https://github.com/ag-ui-protocol/ag-ui/commit/45c89db9586eebae3d3f44e73e817b3c766c60ad). It expects one event before the stream closes and no duplicate afterward.
 
 **[NimbleBrain #68](https://github.com/NimbleBrainInc/nimblebrain-agent/pull/68)** · What if an agent stops after only one of two tools replies? I used [toolturn-check](https://github.com/EwertonLealBR/toolturn-check) to check the outgoing history. The fix keeps the real result and records which call was interrupted without running it again. [Try the Node test](https://github.com/EwertonLealBR/toolturn-check/blob/main/examples/repair.test.mjs).
 
